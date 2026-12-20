@@ -162,6 +162,13 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 const bgMusic = document.getElementById("bgMusic");
 
-document.addEventListener("click", function () {
-    bgMusic.play();
-}, { once: true });
+// Start anniversary music ❤️
+function startMusic() {
+    bgMusic.play().catch(error => {
+        console.log("Music playback error:", error);
+    });
+}
+
+// Start after visitor's first interaction
+document.addEventListener("click", startMusic, { once: true });
+document.addEventListener("touchstart", startMusic, { once: true });
