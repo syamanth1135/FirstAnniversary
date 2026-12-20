@@ -1,17 +1,6 @@
-document.addEventListener("DOMContentLoaded", function () {
-    loadMedia();
-    startCountdown();
-});
-
-// Load Photos and Videos from media.json
 async function loadMedia() {
-
-    const gallery = document.getElementById("gallery");
-    const videos = document.getElementById("videos");
-
     try {
-
-        const response = await fetch("media.json");
+        const response = await fetch("./media.json");
 
         if (!response.ok) {
             throw new Error("Could not load media.json");
@@ -19,171 +8,112 @@ async function loadMedia() {
 
         const mediaItems = await response.json();
 
+        const gallery = document.getElementById("gallery");
+        const videos = document.getElementById("videos");
+
         gallery.innerHTML = "";
         videos.innerHTML = "";
 
-        const seenFiles = new Set();
+        const loadedFiles = new Set();
 
-        mediaItems.forEach(function (item) {
+        mediaItems.forEach(item => {
+            const file = item.file.replace(/^media\//, "");
 
-            const file = item.file || item.src || item.name;
-
-            if (!file || seenFiles.has(file)) {
+            if (loadedFiles.has(file)) {
                 return;
             }
 
-            seenFiles.add(file);
+            loadedFiles.add(file);
 
-            const path = "media/" + file;
+            const extension = file.split(".").pop().toLowerCase();
 
-            const extension = file
-                .split(".")
-                .pop()
-                .toLowerCase();
-
-            const videoExtensions = [
-                "mp4",
-                "webm",
-                "ogg",
-                "mov"
-            ];
+            const videoExtensions = ["mp4", "webm", "ogg", "mov"];
 
             const card = document.createElement("div");
-
             card.className = "media-card";
 
-            // Video Files
-            if (videoExtensions.includes(extension)) {
-
+            if (item.type === "video" || videoExtensions.includes(extension)) {
                 const video = document.createElement("video");
 
-                video.src = path;
-
+                video.src = "./" + file;
                 video.controls = true;
-
                 video.preload = "metadata";
-
                 video.playsInline = true;
 
-                video.onerror = function () {
-                    card.innerHTML =
-                        "<p>Unable to load this video 🎥</p>";
-                };
-
                 card.appendChild(video);
-
                 videos.appendChild(card);
-
-            }
-
-            // Photo Files
-            else {
-
+            } else {
                 const image = document.createElement("img");
 
-                image.src = path;
-
-                image.alt = "Our beautiful memory ❤️";
-
+                image.src = "./" + file;
+                image.alt = "Our beautiful memory";
                 image.loading = "lazy";
 
                 image.onerror = function () {
-                    image.alt = "Image could not be loaded";
+                    console.error("Image not found:", image.src);
                 };
 
                 card.appendChild(image);
-
                 gallery.appendChild(card);
-
             }
-
         });
 
-        if (gallery.children.length === 0) {
-
-            gallery.innerHTML =
-                "<p>No photos found yet ❤️</p>";
-
-        }
-
-        if (videos.children.length === 0) {
-
-            videos.innerHTML =
-                "<p>No videos found yet 🎥</p>";
-
-        }
-
+    } catch (error) {
+        console.error("Error loading memories:", error);
     }
-
-    catch (error) {
-
-        console.error("Media loading error:", error);
-
-        gallery.innerHTML =
-            "<p>Unable to load photos. Please check media.json.</p>";
-
-        videos.innerHTML =
-            "<p>Unable to load videos. Please check media.json.</p>";
-
-    }
-
 }
 
-// Anniversary Countdown
 function startCountdown() {
-
     const countdown = document.getElementById("countdown");
 
-    if (!countdown) {
-        return;
-    }
-
-    const targetDate = new Date(
-        "2026-12-23T00:00:00+05:30"
-    );
+    const anniversaryDate = new Date("2026-12-23T00:00:00+05:30");
 
     function updateCountdown() {
-
         const now = new Date();
-
-        const difference =
-            targetDate.getTime() - now.getTime();
+        const difference = anniversaryDate - now;
 
         if (difference <= 0) {
-
-            countdown.innerHTML =
-                "Happy 1st Anniversary ❤️";
-
+            countdown.innerHTML = `
+                <div class="countdown-item">
+                    <span>Happy 1st Anniversary ❤️</span>
+                </div>
+            `;
             return;
-
         }
 
-        const days = Math.floor(
-            difference / (1000 * 60 * 60 * 24)
-        );
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((difference / (1000 * 60)) % 60);
+        const seconds = Math.floor((difference / 1000) % 60);
 
-        const hours = Math.floor(
-            (difference / (1000 * 60 * 60)) % 24
-        );
+        countdown.innerHTML = `
+            <div class="countdown-item">
+                <span>${days}</span>
+                <small>Days</small>
+            </div>
 
-        const minutes = Math.floor(
-            (difference / (1000 * 60)) % 60
-        );
+            <div class="countdown-item">
+                <span>${hours}</span>
+                <small>Hours</small>
+            </div>
 
-        const seconds = Math.floor(
-            (difference / 1000) % 60
-        );
+            <div class="countdown-item">
+                <span>${minutes}</span>
+                <small>Minutes</small>
+            </div>
 
-        countdown.innerHTML =
-            days + " Days " +
-            hours + " Hours " +
-            minutes + " Minutes " +
-            seconds + " Seconds ❤️";
-
+            <div class="countdown-item">
+                <span>${seconds}</span>
+                <small>Seconds</small>
+            </div>
+        `;
     }
 
     updateCountdown();
-
     setInterval(updateCountdown, 1000);
-
 }
+
+document.addEventListener("DOMContentLoaded", function () {
+    loadMedia();
+    startCountdown();
+});
