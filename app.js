@@ -1,154 +1,125 @@
-/* Anniversary date: December 23, 2026, India time */
+/* ==============================
+   ANNIVERSARY COUNTDOWN
+============================== */
 
 const anniversaryDate = new Date(
     "2026-12-23T00:00:00+05:30"
 );
 
-/* Countdown */
-
 function startCountdown() {
-
     const countdown = document.getElementById("countdown");
 
-    function update() {
-
+    function updateCountdown() {
         const now = new Date();
-        const difference = anniversaryDate - now;
+        const difference = anniversaryDate.getTime() - now.getTime();
 
         if (difference <= 0) {
-            countdown.textContent =
-                "Happy Anniversary Bandodaaa ❤️";
+            countdown.innerHTML = "Happy Anniversary Bandodaaa ❤️";
             return;
         }
 
-        const days = Math.floor(
-            difference / (1000 * 60 * 60 * 24)
-        );
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((difference / (1000 * 60)) % 60);
+        const seconds = Math.floor((difference / 1000) % 60);
 
-        const hours = Math.floor(
-            (difference / (1000 * 60 * 60)) % 24
-        );
-
-        const minutes = Math.floor(
-            (difference / (1000 * 60)) % 60
-        );
-
-        const seconds = Math.floor(
-            (difference / 1000) % 60
-        );
-
-        countdown.textContent =
+        countdown.innerHTML =
             `${days} Days ❤️ ${hours} Hours ❤️ ${minutes} Minutes ❤️ ${seconds} Seconds`;
     }
 
-    update();
-
-    setInterval(update, 1000);
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
 }
 
-/* Load Photos and Videos */
+
+/* ==============================
+   LOAD PHOTOS AND VIDEOS
+============================== */
 
 async function loadMedia() {
-
-    const photoGallery =
-        document.getElementById("photoGallery");
-
-    const videoGallery =
-        document.getElementById("videoGallery");
-
-    const emptyMessage =
-        document.getElementById("emptyMessage");
+    const photoGallery = document.getElementById("photoGallery");
+    const videoGallery = document.getElementById("videoGallery");
+    const emptyMessage = document.getElementById("emptyMessage");
 
     try {
-
         const response = await fetch("media.json");
 
         if (!response.ok) {
-            throw new Error("media.json not found");
+            throw new Error("Unable to load media.json");
         }
 
         const media = await response.json();
 
-        /* Photos */
+        media.forEach(item => {
+            const fileName = item.file;
+            const captionText = item.caption || "Our memory ❤️";
 
-        (media.photos || []).forEach(item => {
+            const isVideo = fileName.toLowerCase().endsWith(".mp4");
 
-            const card = document.createElement("div");
-            card.className = "memory-card";
+            if (isVideo) {
+                /* VIDEO CARD */
 
-            const image = document.createElement("img");
+                const card = document.createElement("div");
+                card.className = "video-card";
 
-            image.src = item.src;
-            image.alt = item.caption || "Our memory ❤️";
-            image.loading = "lazy";
-
-            image.onerror = function () {
-                console.error("Photo not found:", item.src);
-                card.style.display = "none";
-            };
-
-            card.appendChild(image);
-
-            if (item.caption) {
+                const video = document.createElement("video");
+                video.src = encodeURI(fileName);
+                video.controls = true;
+                video.preload = "metadata";
+                video.playsInline = true;
 
                 const caption = document.createElement("p");
                 caption.className = "caption";
-                caption.textContent = item.caption;
+                caption.textContent = captionText;
 
+                card.appendChild(video);
                 card.appendChild(caption);
-            }
 
-            photoGallery.appendChild(card);
-        });
+                videoGallery.appendChild(card);
 
-        /* Videos */
+            } else {
+                /* PHOTO CARD */
 
-        (media.videos || []).forEach(item => {
+                const card = document.createElement("div");
+                card.className = "memory-card";
 
-            const card = document.createElement("div");
-            card.className = "video-card";
-
-            const video = document.createElement("video");
-
-            video.src = item.src;
-            video.controls = true;
-            video.preload = "metadata";
-            video.playsInline = true;
-
-            card.appendChild(video);
-
-            if (item.caption) {
+                const image = document.createElement("img");
+                image.src = encodeURI(fileName);
+                image.alt = captionText;
+                image.loading = "lazy";
 
                 const caption = document.createElement("p");
                 caption.className = "caption";
-                caption.textContent = item.caption;
+                caption.textContent = captionText;
 
+                image.onerror = function () {
+                    console.error("Image not found:", fileName);
+                    card.style.display = "none";
+                };
+
+                card.appendChild(image);
                 card.appendChild(caption);
-            }
 
-            videoGallery.appendChild(card);
+                photoGallery.appendChild(card);
+            }
         });
 
-        if (
-            (media.photos || []).length === 0 &&
-            (media.videos || []).length === 0
-        ) {
+        if (media.length === 0) {
             emptyMessage.hidden = false;
         }
 
     } catch (error) {
-
-        console.error("Media loading failed:", error);
+        console.error("Media loading error:", error);
         emptyMessage.hidden = false;
-
     }
 }
 
-/* Start Website */
+
+/* ==============================
+   START WEBSITE
+============================== */
 
 document.addEventListener("DOMContentLoaded", function () {
-
     startCountdown();
     loadMedia();
-
 });
