@@ -1,183 +1,327 @@
+/* ========================================
+   ANNIVERSARY WEBSITE — ROMANTIC PREMIUM CSS
+   Compatible with your current index.html
+======================================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+:root {
+    --pink: #e75480;
+    --dark-pink: #a83265;
+    --light-pink: #fff0f6;
+    --rose: #f8bbd0;
+    --text: #66334d;
+    --white: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: linear-gradient(135deg, #fff0f5, #fff8fc, #ffe4ec);
-    color: #5a3045;
+    font-family: "Segoe UI", "Poppins", sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at top left, #ffe0ed, transparent 40%),
+        radial-gradient(circle at bottom right, #ffd6e7, transparent 40%),
+        linear-gradient(135deg, #fff7fa, #ffeaf2, #fff1f7);
     text-align: center;
+    min-height: 100vh;
     overflow-x: hidden;
 }
 
+/* Floating Hearts */
+
 .hearts {
-    padding: 20px;
-    font-size: 28px;
-    animation: heartbeat 2s infinite;
+    padding: 22px 10px;
+    font-size: 30px;
+    letter-spacing: 10px;
+    animation: heartPulse 3s ease-in-out infinite;
 }
 
+/* Hero Section */
+
 .hero {
-    padding: 55px 20px;
+    padding: 70px 20px 90px;
+    position: relative;
 }
 
 .eyebrow {
-    font-size: 14px;
-    letter-spacing: 3px;
     text-transform: uppercase;
-    color: #a05a7d;
-    margin-bottom: 20px;
+    letter-spacing: 4px;
+    font-size: 13px;
+    color: #b86a8c;
+    margin-bottom: 25px;
 }
 
 h1 {
-    font-size: clamp(30px, 6vw, 60px);
-    color: #c34e87;
-    margin-bottom: 20px;
+    font-size: clamp(32px, 6vw, 65px);
+    font-weight: 800;
+    color: var(--pink);
+    line-height: 1.25;
+    margin-bottom: 25px;
+    text-shadow: 0 5px 25px rgba(231, 84, 128, 0.18);
+    animation: fadeIn 1.5s ease;
 }
 
 .subtitle {
-    font-size: 20px;
-    margin-bottom: 35px;
+    font-size: clamp(16px, 3vw, 23px);
+    color: #8c5570;
+    margin-bottom: 45px;
 }
 
+/* Countdown Card */
+
 .counter-card {
-    max-width: 600px;
+    max-width: 700px;
     margin: auto;
-    padding: 30px 20px;
-    background: rgba(255, 255, 255, 0.8);
-    border-radius: 25px;
-    box-shadow: 0 8px 30px rgba(195, 78, 135, 0.15);
+    padding: 40px 25px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 30px;
+    box-shadow: 0 15px 45px rgba(198, 77, 126, 0.15);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.counter-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 55px rgba(198, 77, 126, 0.22);
 }
 
 .counter-title {
-    font-size: 22px;
-    margin-bottom: 20px;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: var(--dark-pink);
 }
 
 #countdown {
     font-size: clamp(18px, 4vw, 30px);
-    color: #c34e87;
-    font-weight: bold;
-    line-height: 1.7;
+    font-weight: 700;
+    line-height: 1.8;
+    color: var(--pink);
 }
 
 .date-note {
-    margin-top: 15px;
-    color: #a05a7d;
+    margin-top: 20px;
+    font-size: 15px;
+    color: #a66b87;
 }
 
+/* Gallery Sections */
+
 .section {
-    padding: 50px 20px;
+    padding: 80px 25px;
 }
 
 .section h2,
 .love-card h2 {
-    font-size: 32px;
-    color: #c34e87;
-    margin-bottom: 20px;
+    font-size: clamp(27px, 4vw, 40px);
+    color: var(--pink);
+    margin-bottom: 22px;
+    font-weight: 800;
 }
 
 .section-text {
-    margin-bottom: 30px;
     font-size: 17px;
+    color: #98627d;
+    line-height: 1.8;
+    margin-bottom: 45px;
 }
+
+/* Photo Gallery */
 
 .gallery,
 .video-gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 25px;
-    max-width: 1100px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
     margin: auto;
 }
 
 .photo-card,
 .video-card {
-    background: white;
-    border-radius: 20px;
-    padding: 12px;
-    box-shadow: 0 5px 20px rgba(195, 78, 135, 0.15);
+    background: rgba(255, 255, 255, 0.75);
+    padding: 14px;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(190, 78, 125, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.9);
     overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.photo-card:hover,
+.video-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 45px rgba(190, 78, 125, 0.23);
 }
 
 .photo-card img {
+    display: block;
     width: 100%;
-    height: 280px;
+    height: 320px;
     object-fit: cover;
-    border-radius: 15px;
+    border-radius: 18px;
+    transition: transform 0.5s ease;
 }
 
-.video-card video {
-    width: 100%;
-    border-radius: 15px;
+.photo-card:hover img {
+    transform: scale(1.04);
 }
 
 .photo-card p,
 .video-card p {
-    padding: 15px 5px 5px;
-    color: #8b496b;
+    padding: 18px 8px 10px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #86536e;
 }
 
+.video-card video {
+    width: 100%;
+    display: block;
+    border-radius: 18px;
+    background: #000;
+}
+
+/* Love Letter */
+
 .love-section {
-    padding: 60px 20px;
+    padding: 90px 25px;
 }
 
 .love-card {
-    max-width: 750px;
+    max-width: 850px;
     margin: auto;
-    padding: 40px 25px;
-    background: rgba(255, 255, 255, 0.85);
-    border-radius: 30px;
-    box-shadow: 0 8px 30px rgba(195, 78, 135, 0.18);
+    padding: 60px 40px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 35px;
+    box-shadow: 0 20px 60px rgba(198, 77, 126, 0.16);
+}
+
+.love-card h2 {
+    margin-bottom: 35px;
 }
 
 .love-card p {
-    font-size: 18px;
-    line-height: 1.9;
-    margin: 20px 0;
+    font-size: 19px;
+    line-height: 2;
+    color: #80506a;
+    margin: 25px 0;
 }
 
-.promise {
-    color: #c34e87;
-    font-weight: bold;
+.love-card .promise {
+    color: var(--dark-pink);
+    font-weight: 800;
+    font-size: 20px;
+    padding: 20px;
+    background: rgba(255, 220, 235, 0.45);
+    border-radius: 20px;
 }
 
 .love-card h3 {
-    margin-top: 30px;
-    color: #c34e87;
-    font-size: 27px;
+    margin-top: 40px;
+    font-size: clamp(25px, 4vw, 35px);
+    color: var(--pink);
+    animation: heartPulse 2.5s infinite;
 }
+
+/* Footer */
 
 footer {
-    padding: 30px 20px;
-    color: #a05a7d;
+    padding: 35px 20px;
+    font-size: 16px;
+    color: #a86b89;
+    letter-spacing: 1px;
 }
 
-@keyframes heartbeat {
+/* Animations */
+
+@keyframes heartPulse {
     0%, 100% {
         transform: scale(1);
     }
+
     50% {
-        transform: scale(1.08);
+        transform: scale(1.06);
     }
 }
 
-@media (max-width: 600px) {
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
     .hero {
-        padding: 35px 15px;
+        padding: 45px 18px 60px;
     }
 
     .section {
-        padding: 35px 15px;
+        padding: 55px 18px;
+    }
+
+    .gallery,
+    .video-gallery {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 18px;
+    }
+
+    .photo-card img {
+        height: 240px;
+    }
+
+    .love-section {
+        padding: 55px 18px;
     }
 
     .love-card {
+        padding: 40px 22px;
+        border-radius: 25px;
+    }
+
+    .love-card p {
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    .counter-card {
         padding: 30px 18px;
+    }
+
+    .hearts {
+        font-size: 23px;
+        letter-spacing: 5px;
+    }
+}
+
+@media (max-width: 400px) {
+    .gallery,
+    .video-gallery {
+        grid-template-columns: 1fr;
     }
 
     .photo-card img {
         height: auto;
-        max-height: 400px;
+        max-height: 450px;
     }
 }
