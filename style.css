@@ -1,7 +1,3 @@
-/* ==============================
-   GENERAL STYLING
-============================== */
-
 * {
     margin: 0;
     padding: 0;
@@ -14,58 +10,44 @@ html {
 
 body {
     font-family: "Segoe UI", Arial, sans-serif;
-    background: linear-gradient(
-        180deg,
-        #ffe6ef,
-        #fff5f8,
-        #ffe6ef
-    );
+    background: linear-gradient(180deg, #ffe4ef, #fff8fb, #ffe4ef);
     color: #642b43;
     overflow-x: hidden;
     line-height: 1.6;
 }
 
-/* ==============================
-   FLOATING HEARTS
-============================== */
+/* Hearts */
 
 .hearts {
     text-align: center;
-    padding: 20px;
+    padding: 15px;
     font-size: 25px;
-    letter-spacing: 10px;
+    letter-spacing: 8px;
     animation: heartbeat 2s infinite;
 }
 
 @keyframes heartbeat {
-    0%, 100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.08);
-    }
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
 }
 
-/* ==============================
-   HERO SECTION
-============================== */
+/* Hero */
 
 .hero {
     width: 100%;
-    min-height: 85vh;
-    padding: 50px 20px;
+    min-height: 75vh;
+    padding: 35px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 12px;
     text-align: center;
-    gap: 15px;
 }
 
 .eyebrow {
-    font-size: 15px;
     color: #9d4169;
+    font-size: 14px;
     letter-spacing: 2px;
     text-transform: uppercase;
 }
@@ -73,252 +55,210 @@ body {
 .hero h1 {
     width: 100%;
     max-width: 900px;
-    font-size: clamp(30px, 5vw, 58px);
+    font-size: clamp(30px, 5vw, 55px);
     line-height: 1.3;
     color: #d63384;
     margin: 10px auto;
-    text-align: center;
 }
 
 .subtitle {
     font-size: clamp(16px, 2.5vw, 22px);
-    color: #8a4260;
 }
 
-/* ==============================
-   COUNTDOWN CARD
-============================== */
+/* Countdown */
 
 .counter-card {
     width: 100%;
     max-width: 550px;
-    padding: 30px 20px;
-    margin: 25px auto;
-    background: rgba(255, 255, 255, 0.85);
+    margin: 20px auto;
+    padding: 25px;
+    background: white;
     border: 2px solid #ffc3da;
-    border-radius: 25px;
-    box-shadow: 0 10px 30px rgba(214, 51, 132, 0.12);
+    border-radius: 22px;
+    box-shadow: 0 10px 30px #d6338415;
     text-align: center;
 }
 
 .counter-title {
+    color: #9d245d;
     font-size: 20px;
     font-weight: bold;
-    color: #9d245d;
-    margin-bottom: 15px;
 }
 
 #countdown {
-    width: 100%;
-    font-size: clamp(18px, 3vw, 28px);
-    font-weight: bold;
     color: #d63384;
+    font-size: clamp(18px, 3vw, 27px);
+    font-weight: bold;
     line-height: 1.7;
-    text-align: center;
     overflow-wrap: break-word;
 }
 
 .date-note {
-    font-size: 15px;
     color: #9c6680;
-    margin-top: 15px;
+    margin-top: 10px;
 }
-
-/* ==============================
-   SCROLL BUTTON
-============================== */
 
 .scroll-link {
     display: inline-block;
-    text-decoration: none;
     color: white;
     background: #d63384;
-    padding: 14px 28px;
+    padding: 12px 25px;
     border-radius: 30px;
-    margin-top: 15px;
+    text-decoration: none;
+    margin-top: 10px;
     font-weight: bold;
-    transition: 0.3s;
 }
 
-.scroll-link:hover {
-    background: #a61e61;
-    transform: translateY(-3px);
-}
-
-/* ==============================
-   MAIN CONTENT
-============================== */
+/* Main */
 
 main {
     width: 100%;
     max-width: 1200px;
-    margin: 0 auto;
+    margin: auto;
     padding: 20px;
 }
 
-/* ==============================
-   LOVE NOTE
-============================== */
+/* Love Note */
 
 .love-note {
     max-width: 800px;
-    margin: 40px auto 80px;
-    padding: 45px 30px;
+    margin: 20px auto 45px;
+    padding: 35px 25px;
     background: white;
     border-radius: 25px;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(214, 51, 132, 0.10);
+    box-shadow: 0 10px 30px #d6338412;
 }
 
 .section-heart {
-    font-size: 45px;
-    margin-bottom: 10px;
+    font-size: 40px;
 }
 
 .love-note h2 {
     color: #c12d73;
     font-size: clamp(25px, 4vw, 38px);
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 .love-note p {
-    font-size: 18px;
-    line-height: 2;
-    white-space: pre-line;
     color: #74465b;
+    font-size: 17px;
+    line-height: 1.9;
+    white-space: pre-line;
 }
 
-/* ==============================
-   MEMORIES SECTION
-============================== */
+/* Memories */
 
 .memories {
     width: 100%;
     text-align: center;
-    padding: 40px 0 80px;
+    padding: 20px 0 45px;
 }
 
 .memories h2 {
-    font-size: clamp(28px, 4vw, 42px);
     color: #c12d73;
-    margin-bottom: 15px;
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 8px;
 }
 
 .section-intro {
     color: #9c6680;
-    font-size: 17px;
-    margin-bottom: 35px;
+    margin-bottom: 25px;
 }
 
-/* ==============================
-   PHOTO GALLERY
-============================== */
+/* Photo Gallery */
 
 .gallery {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
+    gap: 15px;
     align-items: start;
 }
 
 .memory-card {
     background: white;
-    padding: 10px;
-    border-radius: 18px;
-    box-shadow: 0 8px 25px rgba(214, 51, 132, 0.12);
+    padding: 8px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px #d6338415;
     overflow: hidden;
-    transition: transform 0.3s;
-}
-
-.memory-card:hover {
-    transform: translateY(-5px);
 }
 
 .memory-card img {
-    display: block;
     width: 100%;
     height: auto;
     max-height: 450px;
     object-fit: contain;
-    border-radius: 12px;
+    display: block;
+    border-radius: 10px;
 }
 
 .caption {
+    padding: 8px 4px;
+    font-size: 14px;
     color: #9d4169;
-    padding: 10px 5px;
-    font-size: 15px;
 }
 
-/* ==============================
-   VIDEO GALLERY
-============================== */
+/* Videos */
 
 .video-heading {
     color: #c12d73;
-    font-size: 30px;
-    margin: 60px 0 30px;
+    font-size: 28px;
+    margin: 35px 0 20px;
 }
 
 .video-gallery {
-    width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
+    gap: 20px;
 }
 
 .video-card {
     background: white;
-    padding: 12px;
-    border-radius: 20px;
-    box-shadow: 0 8px 25px rgba(214, 51, 132, 0.12);
-    overflow: hidden;
+    padding: 10px;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px #d6338415;
 }
 
 .video-card video {
-    display: block;
     width: 100%;
-    max-height: 500px;
+    max-height: 450px;
+    display: block;
     background: #222;
     border-radius: 12px;
 }
 
-/* ==============================
-   FINAL LOVE SECTION
-============================== */
+/* Final Message */
 
 .final-love {
     text-align: center;
-    padding: 60px 20px;
+    padding: 40px 20px;
 }
 
 .final-love h2 {
-    font-size: clamp(30px, 5vw, 48px);
     color: #d63384;
+    font-size: clamp(30px, 5vw, 45px);
 }
 
 .final-love p {
-    font-size: 25px;
+    font-size: 24px;
     color: #9d4169;
-    margin-top: 10px;
 }
 
 .big-heart {
-    font-size: 65px;
-    margin-top: 25px;
+    font-size: 60px;
     animation: heartbeat 1.5s infinite;
+    margin-top: 15px;
 }
 
-/* ==============================
-   FOOTER
-============================== */
+/* Footer */
 
 footer {
     width: 100%;
-    text-align: center;
-    padding: 45px 20px;
     background: #d63384;
     color: white;
+    text-align: center;
+    padding: 35px 20px;
 }
 
 .footer-title {
@@ -328,40 +268,31 @@ footer {
 .final-message {
     font-size: clamp(25px, 5vw, 40px);
     font-weight: bold;
-    margin-top: 25px;
+    margin-top: 20px;
     line-height: 1.5;
 }
 
 .promise {
     max-width: 850px;
-    margin: 25px auto 0;
-    font-size: clamp(17px, 3vw, 25px);
+    margin: 20px auto 0;
+    font-size: clamp(17px, 3vw, 24px);
     line-height: 1.8;
-    color: #fff1f7;
 }
 
-/* ==============================
-   TABLET
-============================== */
+/* Tablet */
 
-@media screen and (max-width: 900px) {
-
+@media (max-width: 900px) {
     .gallery {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-
 }
 
-/* ==============================
-   MOBILE
-============================== */
+/* Mobile */
 
-@media screen and (max-width: 600px) {
-
+@media (max-width: 600px) {
     .hero {
         min-height: auto;
-        padding: 45px 15px;
-        gap: 12px;
+        padding: 35px 15px;
     }
 
     .hero h1 {
@@ -370,16 +301,10 @@ footer {
 
     .eyebrow {
         font-size: 12px;
-        letter-spacing: 1px;
-    }
-
-    .subtitle {
-        font-size: 17px;
     }
 
     .counter-card {
-        padding: 22px 15px;
-        margin: 20px auto;
+        padding: 20px 12px;
     }
 
     #countdown {
@@ -387,12 +312,12 @@ footer {
     }
 
     main {
-        padding: 15px;
+        padding: 12px;
     }
 
     .love-note {
-        padding: 30px 20px;
-        margin: 30px auto 50px;
+        padding: 25px 18px;
+        margin: 20px auto 35px;
     }
 
     .love-note p {
@@ -405,8 +330,7 @@ footer {
     }
 
     .memory-card {
-        padding: 6px;
-        border-radius: 12px;
+        padding: 5px;
     }
 
     .memory-card img {
@@ -423,20 +347,19 @@ footer {
     }
 
     .video-heading {
+        margin: 30px 0 18px;
         font-size: 25px;
-        margin-top: 40px;
     }
 
     .final-love {
-        padding: 40px 10px;
+        padding: 30px 10px;
     }
 
     footer {
-        padding: 35px 15px;
+        padding: 30px 15px;
     }
 
     .promise {
         font-size: 18px;
     }
-
 }
