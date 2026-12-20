@@ -1,29 +1,23 @@
-/* ==============================
-   ANNIVERSARY COUNTDOWN
-============================== */
+/* Anniversary date: December 23, 2026, India time */
 
-// December 23, 2026 at midnight Indian time
 const anniversaryDate = new Date(
     "2026-12-23T00:00:00+05:30"
 );
 
+/* Countdown */
+
 function startCountdown() {
 
-    const countdownElement =
-        document.getElementById("countdown");
+    const countdown = document.getElementById("countdown");
 
-    function updateCountdown() {
+    function update() {
 
         const now = new Date();
-
-        const difference =
-            anniversaryDate.getTime() - now.getTime();
+        const difference = anniversaryDate - now;
 
         if (difference <= 0) {
-
-            countdownElement.innerHTML =
+            countdown.textContent =
                 "Happy Anniversary Bandodaaa ❤️";
-
             return;
         }
 
@@ -43,20 +37,16 @@ function startCountdown() {
             (difference / 1000) % 60
         );
 
-        countdownElement.innerHTML =
-            `${days} Days ❤️ ${hours} Hours ❤️
-             ${minutes} Minutes ❤️ ${seconds} Seconds`;
+        countdown.textContent =
+            `${days} Days ❤️ ${hours} Hours ❤️ ${minutes} Minutes ❤️ ${seconds} Seconds`;
     }
 
-    updateCountdown();
+    update();
 
-    setInterval(updateCountdown, 1000);
+    setInterval(update, 1000);
 }
 
-
-/* ==============================
-   LOAD PHOTOS AND VIDEOS
-============================== */
+/* Load Photos and Videos */
 
 async function loadMedia() {
 
@@ -74,113 +64,91 @@ async function loadMedia() {
         const response = await fetch("media.json");
 
         if (!response.ok) {
-            throw new Error("Could not load media.json");
+            throw new Error("media.json not found");
         }
 
         const media = await response.json();
 
-        /* Load Photos */
+        /* Photos */
 
         (media.photos || []).forEach(item => {
 
             const card = document.createElement("div");
-
             card.className = "memory-card";
 
             const image = document.createElement("img");
 
             image.src = item.src;
-
-            image.alt =
-                item.caption || "Our beautiful memory";
-
+            image.alt = item.caption || "Our memory ❤️";
             image.loading = "lazy";
+
+            image.onerror = function () {
+                console.error("Photo not found:", item.src);
+                card.style.display = "none";
+            };
 
             card.appendChild(image);
 
             if (item.caption) {
 
-                const caption =
-                    document.createElement("p");
-
+                const caption = document.createElement("p");
                 caption.className = "caption";
-
                 caption.textContent = item.caption;
 
                 card.appendChild(caption);
             }
 
             photoGallery.appendChild(card);
-
         });
 
-
-        /* Load Videos */
+        /* Videos */
 
         (media.videos || []).forEach(item => {
 
             const card = document.createElement("div");
-
             card.className = "video-card";
 
             const video = document.createElement("video");
 
             video.src = item.src;
-
             video.controls = true;
-
             video.preload = "metadata";
-
             video.playsInline = true;
 
             card.appendChild(video);
 
             if (item.caption) {
 
-                const caption =
-                    document.createElement("p");
-
+                const caption = document.createElement("p");
                 caption.className = "caption";
-
                 caption.textContent = item.caption;
 
                 card.appendChild(caption);
             }
 
             videoGallery.appendChild(card);
-
         });
-
-
-        /* Show Message If No Media */
 
         if (
             (media.photos || []).length === 0 &&
             (media.videos || []).length === 0
         ) {
-
             emptyMessage.hidden = false;
-
         }
 
     } catch (error) {
 
-        console.error("Media loading error:", error);
-
+        console.error("Media loading failed:", error);
         emptyMessage.hidden = false;
 
     }
 }
 
+/* Start Website */
 
-/* ==============================
-   START WEBSITE
-============================== */
-
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function () {
 
     startCountdown();
-
     loadMedia();
 
 });
