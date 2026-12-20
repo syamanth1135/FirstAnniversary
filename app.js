@@ -160,15 +160,16 @@ document.addEventListener("DOMContentLoaded", function() {
     startCountdown();
     loadMedia();
 });
+// Anniversary background music ❤️
 const bgMusic = document.getElementById("bgMusic");
 
-// Start anniversary music ❤️
-function startMusic() {
-    bgMusic.play().catch(error => {
-        console.log("Music playback error:", error);
-    });
-}
+bgMusic.volume = 0.7;
 
-// Start after visitor's first interaction
-document.addEventListener("click", startMusic, { once: true });
-document.addEventListener("touchstart", startMusic, { once: true });
+document.addEventListener("click", async function () {
+    try {
+        await bgMusic.play();
+        console.log("Music started ❤️");
+    } catch (error) {
+        console.error("Music error:", error);
+    }
+}, { once: true });
