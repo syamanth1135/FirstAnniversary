@@ -1,29 +1,25 @@
 async function loadMedia() {
+    const gallery = document.getElementById("gallery");
+    const videos = document.getElementById("videos");
+
+    gallery.innerHTML = "";
+    videos.innerHTML = "";
+
     try {
         const response = await fetch("./media.json");
 
         if (!response.ok) {
-            throw new Error("Could not load media.json");
+            throw new Error("media.json could not be loaded");
         }
 
         const mediaItems = await response.json();
 
-        const gallery = document.getElementById("gallery");
-        const videos = document.getElementById("videos");
-
-        gallery.innerHTML = "";
-        videos.innerHTML = "";
-
-        const loadedFiles = new Set();
-
         mediaItems.forEach(item => {
+            // Files are uploaded in the repository root
             const file = item.file.replace(/^media\//, "");
 
-            if (loadedFiles.has(file)) {
-                return;
-            }
-
-            loadedFiles.add(file);
+            // Encode spaces and special characters in filenames
+            const fileURL = "./" + encodeURI(file);
 
             const extension = file.split(".").pop().toLowerCase();
 
@@ -32,25 +28,48 @@ async function loadMedia() {
             const card = document.createElement("div");
             card.className = "media-card";
 
-            if (item.type === "video" || videoExtensions.includes(extension)) {
+            if (videoExtensions.includes(extension)) {
                 const video = document.createElement("video");
 
-                video.src = "./" + file;
                 video.controls = true;
                 video.preload = "metadata";
                 video.playsInline = true;
+                video.style.width = "100%";
+                video.style.height = "auto";
+                video.style.display = "block";
+
+                const source = document.createElement("source");
+                source.src = fileURL;
+
+                if (extension === "mp4") {
+                    source.type = "video/mp4";
+                } else if (extension === "webm") {
+                    source.type = "video/webm";
+                } else if (extension === "ogg") {
+                    source.type = "video/ogg";
+                }
+
+                video.appendChild(source);
+
+                video.addEventListener("error", function () {
+                    card.innerHTML = "Unable to play video. Please check video format.";
+                });
 
                 card.appendChild(video);
                 videos.appendChild(card);
+
             } else {
                 const image = document.createElement("img");
 
-                image.src = "./" + file;
-                image.alt = "Our beautiful memory";
+                image.src = fileURL;
+                image.alt = "Our beautiful memory ❤️";
                 image.loading = "lazy";
+                image.style.width = "100%";
+                image.style.height = "auto";
+                image.style.display = "block";
 
                 image.onerror = function () {
-                    console.error("Image not found:", image.src);
+                    console.error("Image failed:", fileURL);
                 };
 
                 card.appendChild(image);
@@ -59,12 +78,15 @@ async function loadMedia() {
         });
 
     } catch (error) {
-        console.error("Error loading memories:", error);
+        console.error("Media loading error:", error);
+        gallery.innerHTML = "Unable to load memories. Please refresh.";
     }
 }
 
 function startCountdown() {
     const countdown = document.getElementById("countdown");
+
+    if (!countdown) return;
 
     const anniversaryDate = new Date("2026-12-23T00:00:00+05:30");
 
@@ -73,17 +95,13 @@ function startCountdown() {
         const difference = anniversaryDate - now;
 
         if (difference <= 0) {
-            countdown.innerHTML = `
-                <div class="countdown-item">
-                    <span>Happy 1st Anniversary ❤️</span>
-                </div>
-            `;
+            countdown.innerHTML = "Happy 1st Anniversary ❤️";
             return;
         }
 
-        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((difference / (1000 * 60)) % 60);
+        const days = Math.floor(difference / 86400000);
+        const hours = Math.floor((difference / 3600000) % 24);
+        const minutes = Math.floor((difference / 60000) % 60);
         const seconds = Math.floor((difference / 1000) % 60);
 
         countdown.innerHTML = `
@@ -91,17 +109,14 @@ function startCountdown() {
                 <span>${days}</span>
                 <small>Days</small>
             </div>
-
             <div class="countdown-item">
                 <span>${hours}</span>
                 <small>Hours</small>
             </div>
-
             <div class="countdown-item">
                 <span>${minutes}</span>
                 <small>Minutes</small>
             </div>
-
             <div class="countdown-item">
                 <span>${seconds}</span>
                 <small>Seconds</small>
