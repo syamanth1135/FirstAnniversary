@@ -16,8 +16,6 @@ body {
     line-height: 1.6;
 }
 
-/* Hearts */
-
 .hearts {
     text-align: center;
     padding: 15px;
@@ -30,8 +28,6 @@ body {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.08); }
 }
-
-/* Hero */
 
 .hero {
     width: 100%;
@@ -64,8 +60,6 @@ body {
 .subtitle {
     font-size: clamp(16px, 2.5vw, 22px);
 }
-
-/* Countdown */
 
 .counter-card {
     width: 100%;
@@ -109,7 +103,9 @@ body {
     font-weight: bold;
 }
 
-/* Main */
+.scroll-link:hover {
+    background: #a61e61;
+}
 
 main {
     width: 100%;
@@ -117,8 +113,6 @@ main {
     margin: auto;
     padding: 20px;
 }
-
-/* Love Note */
 
 .love-note {
     max-width: 800px;
@@ -147,8 +141,6 @@ main {
     white-space: pre-line;
 }
 
-/* Memories */
-
 .memories {
     width: 100%;
     text-align: center;
@@ -165,8 +157,6 @@ main {
     color: #9c6680;
     margin-bottom: 25px;
 }
-
-/* Photo Gallery */
 
 .gallery {
     width: 100%;
@@ -199,8 +189,6 @@ main {
     color: #9d4169;
 }
 
-/* Videos */
-
 .video-heading {
     color: #c12d73;
     font-size: 28px;
@@ -228,8 +216,6 @@ main {
     border-radius: 12px;
 }
 
-/* Final Message */
-
 .final-love {
     text-align: center;
     padding: 40px 20px;
@@ -250,8 +236,6 @@ main {
     animation: heartbeat 1.5s infinite;
     margin-top: 15px;
 }
-
-/* Footer */
 
 footer {
     width: 100%;
@@ -279,15 +263,11 @@ footer {
     line-height: 1.8;
 }
 
-/* Tablet */
-
 @media (max-width: 900px) {
     .gallery {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
-
-/* Mobile */
 
 @media (max-width: 600px) {
     .hero {
