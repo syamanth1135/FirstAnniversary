@@ -160,3 +160,8 @@ document.addEventListener("DOMContentLoaded", function() {
     startCountdown();
     loadMedia();
 });
+const bgMusic = document.getElementById("bgMusic");
+
+document.addEventListener("click", function () {
+    bgMusic.play();
+}, { once: true });
